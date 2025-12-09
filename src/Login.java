@@ -31,12 +31,12 @@ public class Login extends JFrame {
         painel.add(campoSenha);
 
         btnEntrar = new JButton("Entrar");
-
         painel.add(new JLabel(""));
         painel.add(btnEntrar);
 
         add(painel, BorderLayout.CENTER);
 
+        // Ação do botão
         btnEntrar.addActionListener(e -> autenticar());
 
         setVisible(true);
@@ -47,22 +47,17 @@ public class Login extends JFrame {
         String email = campoEmail.getText();
         String senha = new String(campoSenha.getPassword());
 
-        UsuarioDAO dao = new UsuarioDAO();
-
-        if (dao.autenticar(email, senha)) {
-
-            // Apenas admin tem acesso ao menu
-            if (email.equals("admin") && senha.equals("admin")) {
-                JOptionPane.showMessageDialog(this, "Bem-vindo, Admin!");
-
-                dispose();
-                new MenuPrincipal();
-            } else {
-                JOptionPane.showMessageDialog(this, "Usuário sem permissão de administrador.");
-            }
-
+        // Login exclusivo do admin
+        if (email.equals("admin@gmail.com") && senha.equals("admin")) {
+            JOptionPane.showMessageDialog(this, "Bem-vindo, Admin!");
+            dispose();
+            new MenuPrincipal();
         } else {
-            JOptionPane.showMessageDialog(this, "Email ou senha incorretos!");
+            JOptionPane.showMessageDialog(this, "Apenas o administrador pode acessar o sistema.");
         }
+    }
+
+    public static void main(String[] args) {
+        new Login();
     }
 }
